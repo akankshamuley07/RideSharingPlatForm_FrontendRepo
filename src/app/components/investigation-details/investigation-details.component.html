@@ -1,0 +1,83 @@
+<!-- <p class="text-center">Enter your incident id to track the details of reported incident</p> -->
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+   
+
+
+    <label for="incidentId">Incident Id:</label>
+    <input type="text" name="incidentId" placeholder="Incident Id:" class="form-control" id="incidentId" [(ngModel)]="incidentId" required>
+
+    
+ 
+    <br>
+    <div class="text-center">
+    <button (click)="search()" class="btn btn-outline-info">Search</button>
+    </div>
+    </div>
+  </div>
+  </div>
+  </div>
+  </div>     
+    <div *ngIf="incident">
+      <h2>Report Details</h2>
+            <table class="table table-success table-striped">
+            <thead>
+                <tr>
+                  <th scope="col">Incident ID</th>
+                  <th scope="col">IncidentDate</th>
+                  <th scope="col">Report Date</th>
+                  <th scope="col">Incident Reported By User ID</th>
+                  <th scope="col">Incident Type</th>
+                  <th scope="col">Resolution ETA</th>
+                  <th scope="col">Incident Summary</th>
+                  <th scope="col">Incident Details</th>
+                  <th scope="col">Booking ID</th>
+                  <th scope="col">Status</th>
+               
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>{{incident.incidentId}}</td>
+                  <td>{{incident.incidentDate | date}}</td>
+                  <td>{{incident.reportDate | date}}</td>
+                  <td>{{incident.incidentReportedByUserId}}</td>
+                  <td>{{incident.incidentTypes?.incidentType}}</td>
+                  <td>{{incident.resolutionETA | date}}</td>
+                  <td>{{incident.incidentSummary}}</td>
+                  <td>{{incident.incidentDetails}}</td>
+                  <td>{{incident.bookingId}}</td>
+                  <td>{{incident.status}}</td>
+                   
+                </tr>
+            </tbody>
+        </table>
+    </div>
+     
+    
+    <div *ngIf="investigationDetails">
+      <h2>Investigation Details</h2>
+      <table class="table table-success table-striped">
+      <thead>
+        <tr>
+          <th scope="col">Investigation Id</th>
+          <th scope="col">Findings</th>
+          <th scope="col">Suggestion</th>
+          <th scope="col">Investigation Date</th>
+      </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{investigationDetails.investigationId}}</td>
+          <td>{{investigationDetails.findings}}</td>
+          <td>{{investigationDetails.suggestion}}</td>
+          <td>{{investigationDetails.investigationDate | date}}</td>
+      </tr>
+      </tbody>
+  </table>
+</div>
+
+    

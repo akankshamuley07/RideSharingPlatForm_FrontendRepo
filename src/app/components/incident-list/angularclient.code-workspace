@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../angularclient"
+		},
+		{
+			"path": "../../../../../frontend/incidentManagement"
+		},
+		{
+			"path": "../../../.."
+		}
+	],
+	"settings": {}
+}

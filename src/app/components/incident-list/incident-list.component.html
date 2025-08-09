@@ -1,0 +1,38 @@
+<table class="table table-success table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Incident ID</th>
+      <th scope="col">IncidentDate</th>
+      <th scope="col">Report Date</th>
+      <th scope="col">Incident Reported By User ID</th>
+      <th scope="col">Incident Type</th>
+      <th scope="col">Resolution ETA</th>
+      <!-- <th scope="col">Investigated By User ID</th> -->
+      <th scope="col">Incident Summary</th>
+      <th scope="col">Incident Details</th>
+      <th scope="col">Booking ID</th>
+      <th scope="col">Status</th>
+      <th scope="col">View Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngFor="let incident of incident; let i=index">
+      <tr>
+        <td>{{incident.incidentId}}</td>
+        <td>{{incident.incidentDate | date}}</td>
+        <td>{{incident.reportDate | date}}</td>
+        <td>{{incident.incidentReportedByUserId}}</td>
+        <td>{{incident.incidentTypes?.incidentType}}</td>
+        <td>{{incident.resolutionETA | date}}</td>
+        <!-- <td>{{incident.investigatedByUserId}}</td> -->
+        <td>{{incident.incidentSummary}}</td>
+        <td>{{incident.incidentDetails}}</td>
+        <td>{{incident.bookingId}}</td>
+        <td>{{incident.status}}</td>
+        <td>
+          <button class="btn btn-success" (click)="onViewDetailsClick(incident.incidentId)">View Details</button>
+        </td>
+      </tr>
+    </ng-container>
+  </tbody>
+</table>

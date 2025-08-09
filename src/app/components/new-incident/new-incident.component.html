@@ -1,0 +1,82 @@
+<div class="col-md-8 offset-md-3">
+  <h2 class="text-center">Report an Incident</h2>
+  <form class="incident-form" [formGroup]="incidentForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="incidentDate">Incident Date</label>
+      <input type="date" class="form-control" id="incidentDate"
+        formControlName="incidentDate" max="{{maxDate}}" required >
+
+        <div *ngIf="incidentForm.get('incidentDate')?.invalid && (incidentForm.get('incidentDate')?.dirty || incidentForm.get('incidentDate')?.touched)">
+          <small class="text-danger" *ngIf="incidentForm.get('incidentDate')?.hasError('required')">incident date is required.</small>
+        </div>
+        
+    </div>
+
+    <div class="form-group">
+      <label for="reportDate">Report Date</label>
+      <input type="date" class="form-control" id="reportDate"
+        formControlName="reportDate" required>
+
+        <div *ngIf="incidentForm.get('reportDate')?.invalid && (incidentForm.get('reportDate')?.dirty || incidentForm.get('reportDate')?.touched)">
+          <small class="text-danger" *ngIf="incidentForm.get('reportDate')?.hasError('required')">report is required.</small>
+        </div>
+    </div>
+
+    <div class="form-group">
+      <label for="incidentReportedByUserId">Incident Reported By UserId</label>
+      <input type="number" class="form-control" id="incidentReportedByUserId"
+        formControlName="incidentReportedByUserId" required>
+
+        <div *ngIf="incidentForm.get('incidentReportedByUserId')?.invalid && (incidentForm.get('incidentReportedByUserId')?.dirty || incidentForm.get('incidentReportedByUserId')?.touched)">
+          <small class="text-danger" *ngIf="incidentForm.get('incidentReportedByUserId')?.hasError('required')">user id is required.</small>
+        </div>
+
+
+    </div>
+
+    <div class="form-group">
+      <label for="incidentTypeId">Incident Type</label>
+      <select class="form-select" formControlName="incidentTypeId" id="incidentTypeId" (change)="onSelectOption($event.target)" required>
+       <option *ngFor="let i of incidentTypesList" [value]="i.incidentTypeId" >{{i.incidentType}}</option>
+      </select>
+
+      <div *ngIf="incidentForm.get('incidentTypeId')?.invalid && (incidentForm.get('incidentTypeId')?.dirty || incidentForm.get('incidentTypeId')?.touched)">
+        <small class="text-danger" *ngIf="incidentForm.get('incidentTypeId')?.hasError('required')">incident type is required to select</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="incidentSummary">Incident Summary</label>
+      <input type="text" class="form-control" id="incidentSummary"
+        formControlName="incidentSummary" required>
+
+        <div *ngIf="incidentForm.get('incidentSummary')?.invalid && (incidentForm.get('incidentSummary')?.dirty || incidentForm.get('incidentSummary')?.touched)">
+          <small class="text-danger" *ngIf="incidentForm.get('incidentSummary')?.hasError('required')">incident summary is required.</small>
+        </div>
+
+        
+    </div>
+
+    <div class="form-group">
+      <label for="incidentDetails">Incident Details</label>
+      <textarea class="form-control" id="incidentDetails" rows="3" formControlName="incidentDetails" required></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="bookingId">Booking Id</label>
+      <input type="number" class="form-control" id="bookingId"
+      formControlName="bookingId" required>
+
+      <div *ngIf="incidentForm.get('bookingId')?.invalid && (incidentForm.get('bookingId')?.dirty || incidentForm.get('bookingId')?.touched)">
+        <small class="text-danger" *ngIf="incidentForm.get('bookingId')?.hasError('required')">booking id is required.</small>
+      </div>
+    </div>
+    <br>
+    <div class="text-center"> 
+      <button class="btn btn-success" type="submit">Submit</button>
+    </div>
+
+  </form>
+
+</div>

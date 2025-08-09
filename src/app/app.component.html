@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg navbar-light" style="background-color: #a7dbc6; z-index: 6; width: 100%;">
+    <div class="container">
+      <a class="navbar-brand" style="color: rgb(254, 254, 254);"> <h2 class="inside-container">Incident Management</h2></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a routerLink="/home" class="route"><h3><i class="material-icons">home</i>Home</h3></a>
+          </li>
+          <li class="nav-item dropdown" >
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" class="route" c>
+                <h3><i class="material-icons"> <span class="material-symbols-outlined">
+                admin_panel_settings
+                </span> </i>Security Head</h3>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a routerLink="/incidentTypes" class="route"><p> <i class="material-icons">car_crash</i>Incident Types</p></a></li>
+              <li><a routerLink="/pendingIncident" class="route"><p><i class="material-icons">pending_actions</i>Pending Incidents</p></a></li>
+                          
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" class="route" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <h3><i class="material-icons"><span class="material-symbols-outlined">
+                    person_2
+                    </span></i>User</h3>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a routerLink="/incident" class="route"><p><i class="material-icons">person</i>Report Incident</p></a></li>
+              <li> <a class="dropdown-item" routerLink="/viewInvestigationDetails" class="route"><p><i class="material-icons">chat</i>Investigation Details</p></a>
+              <!-- <li><a class="dropdown-item" style="color: aquamarine;" href="#">Something else here</a></li> -->
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<div class="container1">
+    <router-outlet></router-outlet>
+</div>

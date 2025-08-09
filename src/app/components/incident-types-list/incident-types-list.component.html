@@ -1,0 +1,19 @@
+<h2>incident-types-list </h2>
+<table class="table table-success table-striped">
+    <thead>
+        <tr>
+            <th>IncidentTypeId</th>
+            <th>IncidentType</th>
+            <th>ExpectedSLAInDays</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let type of incidentType">
+            <td>{{type.incidentTypeId}}</td>
+            <td>{{type.incidentType}}</td>
+            <td>{{type.expectedSLAInDays}}</td>
+        </tr>
+    </tbody>
+</table>
+
+

@@ -1,0 +1,75 @@
+.incident-form {
+    max-width: 800rem;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #a7dbc6;
+  }
+  
+  .incident-form label {
+    
+    float: left;
+    font-size: 1rem;
+    font-weight: bold;
+    
+    
+  }
+  
+  .incident-form input[type="date"],
+  .incident-form input[type="number"],
+  .incident-form textarea {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ccc;
+    box-shadow: 0 1px 2px rgba(26, 25, 25, 0.1);
+    margin-bottom: 1rem;
+  }
+  
+  .incident-form select {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ccc;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+  
+  .incident-form button[type="submit"] {
+    /* display: block; */
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 0.25rem;
+    border: none;
+    background-color: #60ad97;
+    color: #060606;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .incident-form button[type="submit"]:hover {
+    background-color: #094640;
+  }
+  div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    align-self: center;
+    width: 600px;
+
+  }

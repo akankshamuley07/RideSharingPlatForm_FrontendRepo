@@ -1,0 +1,63 @@
+
+<div class="container" *ngIf="investigationDetails?.incident">
+  <h4>Update Investigation Details of Incident {{investigationDetails.incident.incidentId}}</h4>
+  <div class="table-responsive"  *ngIf="investigationDetails?.incident">
+    <table class="table table-bordered table-striped custom-table">
+      <thead>
+        <tr>
+          <th scope="col">Incident ID</th>
+          <th scope="col">Incident Date</th>
+          <th scope="col">Report Date</th>
+          <th scope="col">Reported By</th>
+          <th scope="col">Resolution ETA</th>
+          <th scope="col">Investigated By</th>
+          <th scope="col">Incident Summary</th>
+          <th scope="col">Incident Details</th>
+          <th scope="col">Booking ID</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ investigationDetails.incident.incidentId }}</td>
+          <td>{{ investigationDetails.incident.incidentDate | date}}</td>
+          <td>{{ investigationDetails.incident.reportDate | date }}</td>
+          <td>{{ investigationDetails.incident.incidentReportedByUserId }}</td>
+          <td>{{ investigationDetails.incident.resolutionETA | date}}</td>
+          <td>{{ investigationDetails.incident.investigatedByUserId }}</td>
+          <td>{{ investigationDetails.incident.incidentSummary }}</td>
+          <td>{{ investigationDetails.incident.incidentDetails }}</td>
+          <td>{{ investigationDetails.incident.bookingId }}</td>
+          <td>{{ investigationDetails.incident.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+<form class="custom-form" [formGroup]="investigationDetailsForm" (ngSubmit)="onSubmit()">
+
+  <div class="form-group">
+    <label for="findings">Findings</label>
+    <input type="text" class="form-control" id="findings"
+      formControlName="findings" required>
+  </div>
+  <div class="form-group">
+    <label for="suggestion">Suggestion</label>
+    <input type="text" class="form-control" id="suggestion"
+      formControlName="suggestion" required>
+  </div>
+
+  <div class="form-group">
+    <label for="investigationDate">Investion Date</label>
+    <input type="date" class="form-control" id="investigationDate"
+      formControlName="investigationDate" required>
+  </div>
+
+  <br>
+  <div class="text-center"> 
+    <button class="btn btn-success btn-lg" type="submit">Update</button>
+  </div>
+
+</form>
+
+</div>
